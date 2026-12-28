@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[category]","\u002F[category]\u002F[subcategory]","\u002Felements\u002F[slug]","\u002Fguides\u002F[slug]","\u002Fsitemaps\u002F[segment]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
