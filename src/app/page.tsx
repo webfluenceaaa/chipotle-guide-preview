@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calculator, DollarSign, Sparkles, ArrowRight, Flame, ShieldCheck, BookOpen } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, withBasePath } from "@/config/site";
 import { routes } from "@/config/routes";
 import {
   getPublishedCategories,
@@ -105,7 +105,7 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-[16px] border border-border bg-surface shadow-lg aspect-[16/10]">
                 <Image
-                  src="/images/hero-bowl.webp"
+                  src={withBasePath("/images/hero-bowl.webp")}
                   alt="Bol burrito Chipotle composé de poulet grillé, riz citron-coriandre, haricots noirs, maïs rôti et guacamole"
                   fill
                   priority
@@ -201,7 +201,7 @@ export default function HomePage() {
             >
               <div className="relative h-44 w-full bg-surface-warm">
                 <Image
-                  src={cat.image}
+                  src={withBasePath(cat.image)}
                   alt={cat.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -356,7 +356,7 @@ export default function HomePage() {
             >
               <div className="relative h-44 sm:h-auto sm:w-44 shrink-0 bg-surface-warm">
                 <Image
-                  src={article.image}
+                  src={withBasePath(article.image)}
                   alt={article.imageAlt}
                   fill
                   loading="lazy"

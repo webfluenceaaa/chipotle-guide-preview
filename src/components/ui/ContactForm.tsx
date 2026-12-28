@@ -16,6 +16,22 @@ export function ContactForm() {
     setStatus("loading");
     setFeedback("");
 
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      if (name.trim().length < 2 || !email.includes("@") || messageText.trim().length < 10) {
+        setStatus("error");
+        setFeedback("Merci de renseigner votre nom, un email valide et un message (10 car. min).");
+        return;
+      }
+      setStatus("success");
+      setFeedback(
+        "Aperçu statique GitHub Pages : formulaire validé ! En production serveur, ce message est transmis à la rédaction."
+      );
+      setName("");
+      setEmail("");
+      setMessageText("");
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",

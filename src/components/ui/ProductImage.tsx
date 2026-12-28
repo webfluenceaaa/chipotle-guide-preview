@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { withBasePath } from "@/config/site";
 
 const FALLBACK_PRODUCT_IMAGE = "/images/products/fallback-product.webp";
 
@@ -34,7 +35,7 @@ export function ProductImage({
 }: ProductImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const isFallback = !src || failedSrc === src;
-  const effectiveSrc = isFallback ? FALLBACK_PRODUCT_IMAGE : src;
+  const effectiveSrc = withBasePath(isFallback ? FALLBACK_PRODUCT_IMAGE : src);
 
   const handleError = () => {
     if (src && failedSrc !== src) {

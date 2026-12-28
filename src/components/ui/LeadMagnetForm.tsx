@@ -14,6 +14,20 @@ export function LeadMagnetForm() {
     setStatus("loading");
     setMessage("");
 
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      if (!email.includes("@") || !consent) {
+        setStatus("error");
+        setMessage("Veuillez saisir un email valide et cocher la case d'accord.");
+        return;
+      }
+      setStatus("success");
+      setMessage(
+        "Aperçu statique GitHub Pages : demande validée ! En production serveur, le PDF est envoyé par email."
+      );
+      setEmail("");
+      return;
+    }
+
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",

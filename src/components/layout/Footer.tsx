@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Flame } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, withBasePath } from "@/config/site";
 import { routes } from "@/config/routes";
 import { getPublishedCategories } from "@/content/registry";
 
@@ -85,7 +85,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href="/sitemap.xml"
+                  href={withBasePath("/sitemap.xml")}
                   className="text-[#CFC4BA] hover:text-white transition-colors"
                 >
                   Plan du site (XML)

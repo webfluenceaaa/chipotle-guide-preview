@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, withBasePath } from "@/config/site";
 import { routes } from "@/config/routes";
 import {
   buildBreadcrumbsForCategory,
@@ -135,7 +135,7 @@ export default async function CategoryPage({
           <div className="lg:col-span-5">
             <div className="relative h-60 sm:h-72 w-full overflow-hidden rounded-[14px] border border-border shadow-md">
               <Image
-                src={category.image}
+                src={withBasePath(category.image)}
                 alt={category.imageAlt}
                 fill
                 priority

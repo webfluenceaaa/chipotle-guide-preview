@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, User, ArrowRight, Calculator, DollarSign } from "lucide-react";
+import { withBasePath } from "@/config/site";
 import { routes } from "@/config/routes";
 import {
   buildBreadcrumbsForArticle,
@@ -104,7 +105,7 @@ export default async function ArticlePage({
 
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] border border-border shadow-md">
               <Image
-                src={article.image}
+                src={withBasePath(article.image)}
                 alt={article.imageAlt}
                 fill
                 priority

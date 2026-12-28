@@ -3,9 +3,21 @@
 import { useState, useRef, useEffect, useId } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
+import { withBasePath } from "@/config/site";
 import type { SearchDocument } from "@/content/registry";
 
 const queryCache = new Map<string, SearchDocument[]>();
+let staticIndexPromise: Promise<SearchDocument[]> | null = null;
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+async function loadStaticIndex(): Promise<SearchDocument[]> {
+  if (!staticIndexPromise) {
+    staticIndexPromise = fetch(withBasePath("/search-index.json"))
+      .then((res) => (res.ok ? (res.json() as Promise<SearchDocument[]>) : []))
+      .catch(() => []);
+  }
+  return staticIndexPromise;
+}
 
 export function SearchBox({
   placeholder = "Rechercher (chicken, keto, prix…)",
@@ -37,12 +49,20 @@ export function SearchBox({
 
     const timer = window.setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(cleaned)}`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) throw new Error("search_failed");
-        const data = (await res.json()) as { results?: SearchDocument[] };
-        const items = (data.results ?? []).slice(0, 6);
+        let items: SearchDocument[] = [];
+        if (isStaticExport) {
+          const allDocs = await loadStaticIndex();
+          items = allDocs
+            .filter((d) => `${d.title} ${d.subtitle} ${d.keywords}`.toLowerCase().includes(cleaned))
+            .slice(0, 6);
+        } else {
+          const res = await fetch(`/api/search?q=${encodeURIComponent(cleaned)}`, {
+            signal: controller.signal,
+          });
+          if (!res.ok) throw new Error("search_failed");
+          const data = (await res.json()) as { results?: SearchDocument[] };
+          items = (data.results ?? []).slice(0, 6);
+        }
         queryCache.set(cleaned, items);
         if (!controller.signal.aborted) {
           setFetched({ query: cleaned, items });

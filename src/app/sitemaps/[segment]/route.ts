@@ -4,6 +4,8 @@ import {
   type SitemapSegment,
 } from "@/lib/sitemap";
 
+export const dynamic = "force-static";
+
 export function generateStaticParams() {
   return SITEMAP_SEGMENTS.map((segment) => ({ segment: `${segment}.xml` }));
 }

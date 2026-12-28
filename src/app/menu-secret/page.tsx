@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkles, Calculator, ArrowRight, BadgeDollarSign } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, withBasePath } from "@/config/site";
 import { routes } from "@/config/routes";
 import { getSecretCombos, getStaticPageMeta } from "@/content/registry";
 import { buildCollectionPageJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -63,7 +63,7 @@ export default function SecretMenuPage() {
           <article key={combo.id} className="editorial-card overflow-hidden flex flex-col">
             <div className="relative h-52 w-full bg-surface-warm">
               <Image
-                src={combo.image}
+                src={withBasePath(combo.image)}
                 alt={combo.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, (max-width: 1536px) 50vw, 33vw"

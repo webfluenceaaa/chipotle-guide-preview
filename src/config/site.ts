@@ -8,6 +8,16 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://chipotle
 /** Normalized HTTPS origin with no trailing slash. */
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
+/** Optional basePath (e.g. "/Chipotle-guide") for GitHub Pages subpath hosting. */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "").replace(/\/+$/, "");
+
+/** Prefixes root-relative static assets with BASE_PATH when deployed under a subpath. */
+export function withBasePath(assetPath: string): string {
+  if (!assetPath || !assetPath.startsWith("/") || !BASE_PATH) return assetPath;
+  if (assetPath.startsWith(`${BASE_PATH}/`) || assetPath === BASE_PATH) return assetPath;
+  return `${BASE_PATH}${assetPath}`;
+}
+
 export const siteConfig = {
   name: "Chipotle Guide",
   shortName: "Chipotle Guide",
